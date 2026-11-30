@@ -319,6 +319,11 @@
   if (contactForm && contactPanel) {
       const restingStatus = contactStatus.textContent;
 
+      const setStatus = (text, error = false) => {
+          contactStatus.textContent = text;
+          contactStatus.classList.toggle("error", error);
+      };
+
       contactForm.addEventListener("submit", (event) => {
           event.preventDefault();
 
@@ -328,7 +333,11 @@
               const holder = input.closest(".contactfield, .contactconsent");
               const ok = input.type === "checkbox" ? input.checked : input.checkValidity() && input.value.trim() !== "";
 
+              // taken off first, so the shake plays again on every try
+              holder.classList.remove("missing");
+              void holder.offsetWidth;
               holder.classList.toggle("missing", !ok);
+              input.setAttribute("aria-invalid", String(!ok));
 
               if (!ok && !first) {
                   first = input;
@@ -336,19 +345,19 @@
           });
 
           if (first) {
-              contactStatus.textContent = "A couple of fields still need filling in.";
+              setStatus(first.type === "checkbox"
+                  ? "Please tick the box so we can reply."
+                  : "A couple of fields still need filling in.", true);
               first.focus();
               return;
           }
 
           const send = contactForm.querySelector(".contactsend");
           const data = new FormData(contactForm);
-          data.set("name", `${data.get("first")} ${data.get("last")}`.trim());
-          // the box is optional, so the message says which way it was left
-          data.set("consent", contactForm.elements.consent.checked ? "Yes" : "No");
+          data.delete("consent");
 
           send.disabled = true;
-          contactStatus.textContent = "Sending…";
+          setStatus("Sending…");
 
           fetch(contactForm.action, { method: "POST", headers: { Accept: "application/json" }, body: data })
               .then((res) => res.json())
@@ -356,13 +365,13 @@
                   if (!json.success) throw new Error(json.message);
                   contactPanel.classList.add("sent");
                   contactForm.reset();
-                  contactStatus.textContent = restingStatus;
+                  setStatus(restingStatus);
 
                   // the thank-you stays for a moment, then the empty form comes back
-                  setTimeout(() => contactPanel.classList.remove("sent"), 5000);
+                  setTimeout(() => contactPanel.classList.remove("sent"), 3000);
               })
               .catch(() => {
-                  contactStatus.textContent = "Something went wrong. Please try again, or email us directly.";
+                  setStatus("Something went wrong. Please try again, or email us directly.", true);
               })
               .finally(() => { send.disabled = false; });
       });
@@ -372,6 +381,12 @@
 
           if (holder) {
               holder.classList.remove("missing");
+              event.target.removeAttribute("aria-invalid");
+
+              // everything flagged has been seen to
+              if (contactStatus.classList.contains("error") && !contactForm.querySelector(".missing")) {
+                  setStatus(restingStatus);
+              }
           }
       });
   }

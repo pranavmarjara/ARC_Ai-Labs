@@ -938,8 +938,32 @@ body { scrollbar-width: none; }
     outline-offset: 3px;
 }
 
+/* sent without the tick: the whole line is lit up, not just the box. Drawn with shadows so nothing in the card moves */
+.contactconsent.missing{
+    border-radius: 2px;
+    background-color: #fbe3df;
+    box-shadow: 0 0 0 7px #fbe3df, 0 0 0 9px #c8321f;
+
+    font-weight: 500;
+    color: #a32413;
+
+    animation: contactshake 0.45s ease;
+}
+
 .contactconsent.missing .contactbox{
-    border-color: #b4472f;
+    border: 2px solid #c8321f;
+    background-color: #fff;
+}
+
+@keyframes contactshake{
+    20%{ transform: translateX(-7px); }
+    40%{ transform: translateX(6px); }
+    60%{ transform: translateX(-4px); }
+    80%{ transform: translateX(3px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .contactconsent.missing{ animation: none; }
 }
 
 .contactsendrow{
@@ -962,6 +986,11 @@ body { scrollbar-width: none; }
     font-weight: 300;
 
     color: var(--cardmuted);
+}
+
+.contactstatus.error{
+    font-weight: 600;
+    color: #a32413;
 }
 
 /* a pill, outlined in ink, that fills on hover */
