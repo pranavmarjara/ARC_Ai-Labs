@@ -446,7 +446,7 @@ td.r, th.r { text-align: right; padding-right: 0; }
 .advisors .member.scholar .photo::after { content: "Google Scholar ↗"; }
 .advisors .member:hover .photo img { transform: scale(1.08); filter: saturate(1.1); }
 .advisors .member:hover .photo::after { transform: none; }
-.advisors .member:hover .name { color: var(--ink-soft); }
+.advisors .member:hover .name { color: #071724; }
 .advisors .name { transition: color .25s ease; }
 /* the whole card opens their LinkedIn */
 .advisors .li::after { content: ""; position: absolute; inset: 0; z-index: 3; }
@@ -543,30 +543,61 @@ body { scrollbar-width: none; }
 #communication, #communication *{ font-family: "Hanken Grotesk", sans-serif; }
 #communication{ font-weight: 300; line-height: normal; }
 
-/* CONTACT — a pale editorial card floating on the dark marbled texture: headline across the top,
+/* CONTACT — a pale editorial card floating on black: headline across the top,
    details and the form inside, a nav bar along the bottom edge */
 
 #communication{
     position: relative;
     isolation: isolate;
 
-    background-color: #0B0B0B;
+    background-color: #000;
+
+    /* the takeover: the section is a window that opens as the page lifts away, and the footer stands still behind it.
+       The clip is the window's edge; the stage inside is held to the top of the screen by its extra screen of height
+       (pulled up by the same amount, so the section itself stays as tall as the footer). A footer taller than the
+       screen holds until the window is fully open, then scrolls on as usual */
+    display: flow-root;
+    clip-path: inset(0);
 }
 
-/* the marbled texture, dimmed so the card reads as the lit thing on the page */
-.commsbg{
+/* the lifting edge: the page and the card are nearly the same pale grey, so a black line keeps them apart. It rides on
+   the window's own edge, and against the black around the card it disappears */
+#communication::before{
+    content: "";
     position: absolute;
-    inset: 0;
-    z-index: 0;
-
-    background-image:
-        linear-gradient(rgba(8, 8, 8, 0.30), rgba(8, 8, 8, 0.48)),
-        url("images/contact-texture.webp");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
+    inset: 0 0 auto;
+    z-index: 3;
+    height: 2px;
+    background-color: #000;
     pointer-events: none;
+}
+
+.commsreveal{
+    margin-top: -100vh;
+}
+
+.commsreveal::after{
+    content: "";
+    display: block;
+    height: 100vh;
+}
+
+.commsstage{
+    position: sticky;
+    top: 0;
+
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .commsreveal{ margin-top: 0; }
+    .commsreveal::after{ display: none; }
+    .commsstage{ position: relative; }
 }
 
 #commsbody{
@@ -578,11 +609,12 @@ body { scrollbar-width: none; }
     justify-content: center;
 
     box-sizing: border-box;
-    /* room at the bottom for the back-to-top button in the corner, under the card */
-    padding: 80px 90px 84px;
+    /* the card is centred in the screen; this is only the least room kept above and below it. The back-to-top button
+       sits in the corner, clear of the card */
+    padding: 24px 90px;
 
-    /* only as tall as the card needs, not a full screen like the other sections */
-    min-height: 0;
+    /* fills the stage, with the card in the middle of it */
+    flex: 1;
 }
 
 /* the card itself */
@@ -607,20 +639,6 @@ body { scrollbar-width: none; }
     color: var(--ink);
 
     box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
-
-    opacity: 0;
-    transform: translateY(40px);
-}
-
-#communication.inview .contactpanel{
-    animation: contactsettle 1s cubic-bezier(0.19, 1, 0.22, 1) 0.15s forwards;
-}
-
-@keyframes contactsettle{
-    to{
-        opacity: 1;
-        transform: none;
-    }
 }
 
 /* the headline row: small index mark, the word, then the year stamp */
@@ -1182,10 +1200,9 @@ body { scrollbar-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce){
-    .contactword .contactletter, .contactpanel{
+    .contactword .contactletter{
         animation: none !important;
         transform: none;
-        opacity: 1;
     }
 }
 
@@ -2217,7 +2234,7 @@ main > section#roadmap.is-open { height: 666vh; }   /* the pace of the earlier 7
   html.rm-cursor-on, html.rm-cursor-on * { cursor: none !important; }
   #roadmap .rm-cursor {
     display: block; position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none;
-    width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
+    width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
     background: #fff; mix-blend-mode: difference;
     /* position and size apart, so only the grow-in is eased by CSS; the position follows the pointer every frame */
     translate: var(--x, 0px) var(--y, 0px); scale: 0;

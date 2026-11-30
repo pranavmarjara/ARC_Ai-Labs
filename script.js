@@ -147,7 +147,7 @@
   })();
 
   /* ---------- colour flood: the page behind the sections starts in the hero's navy, and flips to paper in one quick switch
-     once the hero is mostly scrolled away; on the way back up it holds the paper until the page is right back at the top.
+     soon after the hero starts to scroll away; on the way back up it holds the paper until the page is right back at the top.
      The hero itself always stays navy */
   (() => {
     const hero = document.getElementById('hero'), intro = document.getElementById('intro');
@@ -159,8 +159,9 @@
     document.body.prepend(layer);
     const tl = gsap.timeline({
       defaults: { duration: reduce ? 0.01 : 0.8, ease: 'sine.inOut' },
-      // going down, it switches when the hero's bottom edge passes 70% down the screen
-      scrollTrigger: { trigger: hero, start: 'bottom 70%', toggleActions: 'play none none none' }
+      // going down, it switches after a tenth of a screen of scrolling. Measured as a distance rather than from the hero's
+      // bottom edge: the hero stops growing at 1080px, so on a very tall screen its edge would already be past the mark at rest
+      scrollTrigger: { trigger: hero, start: () => innerHeight * 0.1, toggleActions: 'play none none none' }
     });
     // going up, it only switches back once the page reaches the very top
     ScrollTrigger.create({ start: 1, onLeaveBack: () => tl.reverse() });
@@ -234,6 +235,8 @@
       const cardHead = contactPanel.querySelector(".cardhead");
 
       const fitContact = () => {
+          contactPanel.style.zoom = "";
+
           const room = cardHead.clientWidth;
 
           // a hidden page has no width to fit to
@@ -256,6 +259,19 @@
           }
 
           contactWord.style.fontSize = (100 * spare / wanted) + "px";
+
+          // the footer has to fit the screen: any overflow scrolls after the page has lifted off and drags the card with it.
+          // So on a short screen the card is scaled down to fit. Stacked layouts (phones, tablets) that would end up too
+          // small to read are left at full size and scroll
+          if (!matchMedia("(max-width: 760px)").matches) {
+              const pad = getComputedStyle(contactBody);
+              const tall = innerHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+              const fit = tall / contactPanel.offsetHeight;
+
+              if (fit < 1 && fit >= 0.75) {
+                  contactPanel.style.zoom = Math.floor(fit * 1000) / 1000;
+              }
+          }
       };
 
       fitContact();
@@ -268,7 +284,7 @@
 
       });
 
-      // the letters rise and the card settles the first time the section comes into view
+      // the letters rise the first time the page lifts off the word
       const contactSectionEl = document.getElementById("communication");
 
       if (reduce || !("IntersectionObserver" in window)) {
@@ -284,6 +300,16 @@
 
           seen.observe(contactWord);
       }
+
+      // the footer stands behind the page, so a field reached with Tab can be on screen but still covered:
+      // open the window fully before typing into it
+      contactSectionEl.addEventListener("focusin", () => {
+          const top = contactSectionEl.getBoundingClientRect().top;
+
+          if (top > 0 && !reduce) {
+              scrollBy(0, top);
+          }
+      });
   }
 
   // check the fields, send them through Web3Forms, then show the thank-you

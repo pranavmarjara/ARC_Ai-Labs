@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,400&family=EB+Garamond:ital,wght@1,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=140">
+<link rel="stylesheet" href="style.css?v=146">
 </head>
 <body class="is-loading">
 
@@ -198,7 +198,7 @@
     <p class="reveal label crew-head">Founders</p>
     <div class="founders">
       <article class="reveal founder">
-        <div class="photo founder-photo"><img src="images/team/aditya.jpg" alt="Aditya Minhas"><span class="ph label">Photo</span></div>
+        <div class="photo founder-photo"><img src="images/team/aditya-hd.jpg" alt="Aditya Minhas"><span class="ph label">Photo</span></div>
         <div class="founder-text">
           <p class="label soft founder-role">Co-founder · CEO</p>
           <h3 class="founder-name"><span>Aditya</span><span>Minhas</span></h3>
@@ -422,37 +422,6 @@
                           </div>
                       </div>
                   </article>
-
-                  <article tabindex="0" role="link" class="presscard span6 reveal">
-                      <figure class="presscover">
-                          <img src="images/press/biomarker-review.jpg" alt="Cover of the ARC Labs AI white paper Speech as a Neurological Biomarker" loading="lazy">
-                      </figure>
-
-                      <div class="pressbody">
-                          <h3 class="presshead">Speech as a Neurological Biomarker: Landscape Review and the Acquisition Frontier in Post-Stroke Rehabilitation</h3>
-
-                          <div class="presstext">
-                              <p>Speech is one of the first abilities a stroke can take away, and one of the hardest to measure as it returns. This ARC Labs AI white paper looks at what it would take to treat speech as a neurological biomarker: a signal that can be captured consistently and tracked across a patient's recovery.</p>
-                              <p>Aditya Minhas reviews the research landscape on using speech to detect and monitor neurological conditions, and then turns to the acquisition frontier: how speech is recorded in post-stroke rehabilitation today, and what has to change before these measurements belong in routine clinical care.</p>
-                          </div>
-
-                          <span class="pressmore" aria-hidden="true">Read more</span>
-
-                          <div class="presscardfoot">
-                              <div class="pressperson">
-                                  <span class="presslines">
-                                      <span class="pressname">Aditya Minhas</span>
-                                      <span class="pressrole">White paper · October 2026</span>
-                                  </span>
-                              </div>
-
-                              <a class="presslink" href="https://www.linkedin.com/pulse/speech-neurological-biomarker-landscape-review-frontier-aditya-minhas-do7hc/" target="_blank" rel="noopener noreferrer">Read article
-                                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg>
-                              </a>
-                          </div>
-                      </div>
-                  </article>
-
 </div>
               </div>
           </div>
@@ -464,8 +433,9 @@
 <!-- contact footer, from the Header draft -->
     <section id="communication">
 
-        <!-- the marbled texture sits behind everything; the card floats on it -->
-        <div class="commsbg" aria-hidden="true"></div>
+        <!-- the footer holds still, full screen, while the page lifts off it (style.css) -->
+        <div class="commsreveal">
+        <div class="commsstage">
 
         <div class="sectionbody" id="commsbody">
 
@@ -558,6 +528,8 @@
                 </span>
             </a>
         </div>
+        </div>
+        </div>
     </section>
 
 
@@ -576,6 +548,6 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="script.js?v=109"></script>
+<script src="script.js?v=112"></script>
 <script type="module" src="roadmap/roadmap.js?v=27"></script></body>
 </html>
