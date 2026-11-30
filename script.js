@@ -334,9 +334,7 @@
           });
 
           if (first) {
-              contactStatus.textContent = first.type === "checkbox"
-                  ? "Please tick the box so we can reply."
-                  : "A couple of fields still need filling in.";
+              contactStatus.textContent = "A couple of fields still need filling in.";
               first.focus();
               return;
           }
@@ -344,7 +342,8 @@
           const send = contactForm.querySelector(".contactsend");
           const data = new FormData(contactForm);
           data.set("name", `${data.get("first")} ${data.get("last")}`.trim());
-          data.delete("consent");
+          // the box is optional, so the message says which way it was left
+          data.set("consent", contactForm.elements.consent.checked ? "Yes" : "No");
 
           send.disabled = true;
           contactStatus.textContent = "Sending…";
