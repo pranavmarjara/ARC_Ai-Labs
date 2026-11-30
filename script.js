@@ -317,6 +317,8 @@
   const contactStatus = document.getElementById("contactstatus");
 
   if (contactForm && contactPanel) {
+      const restingStatus = contactStatus.textContent;
+
       contactForm.addEventListener("submit", (event) => {
           event.preventDefault();
 
@@ -354,6 +356,10 @@
                   if (!json.success) throw new Error(json.message);
                   contactPanel.classList.add("sent");
                   contactForm.reset();
+                  contactStatus.textContent = restingStatus;
+
+                  // the thank-you stays for a moment, then the empty form comes back
+                  setTimeout(() => contactPanel.classList.remove("sent"), 5000);
               })
               .catch(() => {
                   contactStatus.textContent = "Something went wrong. Please try again, or email us directly.";
