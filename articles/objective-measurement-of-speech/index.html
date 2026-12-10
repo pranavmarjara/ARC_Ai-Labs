@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Objective Measurement of Speech | ARC Labs AI</title>
+<meta name="description" content="Speech is a physical signal shaped by the nervous system. Why it needs objective measurement, and how ARC plans to take it from the SLP clinic to every device.">
+<link rel="canonical" href="https://arclabsai.in/articles/objective-measurement-of-speech/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ARC Labs AI">
+<meta property="og:url" content="https://arclabsai.in/articles/objective-measurement-of-speech/">
+<meta property="og:title" content="Objective Measurement of Speech">
+<meta property="og:description" content="Speech is a physical signal shaped by the nervous system. Why it needs objective measurement, and how ARC plans to take it from the SLP clinic to every device.">
+<meta property="og:image" content="https://arclabsai.in/images/press/speech-cover-16x9.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Objective Measurement of Speech">
+<meta name="twitter:description" content="Speech is a physical signal shaped by the nervous system. Why it needs objective measurement, and how ARC plans to take it from the SLP clinic to every device.">
+<meta name="twitter:image" content="https://arclabsai.in/images/press/speech-cover-16x9.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Objective Measurement of Speech",
+  "image": "https://arclabsai.in/images/press/speech-cover-16x9.jpg",
+  "datePublished": "2026-12-10",
+  "author": {"@type": "Organization", "name": "ARC Labs AI", "url": "https://arclabsai.in/"},
+  "publisher": {"@type": "Organization", "name": "ARC Labs AI", "logo": {"@type": "ImageObject", "url": "https://arclabsai.in/images/logo.png"}}
+}
+</script>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../images/favicon.png">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,400&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #F5F5F5;
+    --card: #FFFFFF;
+    --ink: #4757B3;
+    --ink-soft: #4A97C1;
+    --text: #323232;
+    --muted: #6B6F7B;
+    --rule: rgba(71, 87, 179, .22);
+    --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(16px, 4vw, 48px);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink); }
+  ::selection { background: var(--ink); color: #fff; }
+
+  /* top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px var(--gutter);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar a { text-decoration: none; }
+  .brand { display: flex; align-items: center; }
+  .brand img { display: block; height: 52px; width: auto; }
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* layout: article with a contents list beside it on wide screens */
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(36px, 6vw, 80px) var(--gutter) 96px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  @media (min-width: 1040px) {
+    .wrap { grid-template-columns: 220px minmax(0, 720px); justify-content: center; gap: 64px; }
+  }
+
+  .side { display: none; }
+  @media (min-width: 1040px) {
+    /* the column never runs past the window: the contents list keeps its size and the photo
+       shrinks to fit the space left, so its rounded corners are always in view */
+    .side {
+      display: flex; flex-direction: column;
+      position: sticky; top: 84px; align-self: start;
+      max-height: calc(100vh - 110px);
+    }
+    .toc { flex: none; }
+    .toc { font-size: 13.5px; line-height: 1.45; }
+  }
+  .toc p { margin: 0 0 12px; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .toc ol { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0 0 9px; }
+  .toc a { color: var(--muted); text-decoration: none; transition: color .2s ease; }
+  .toc a:hover, .toc a.on { color: var(--ink); }
+
+  /* article */
+  .eyebrow { margin: 0 0 18px; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 {
+    margin: 0 0 36px;
+    font-size: clamp(36px, 6vw, 64px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700;
+    color: var(--ink); text-wrap: balance;
+  }
+  /* the photo is portrait, so it sits at a comfortable width rather than spanning the column */
+  .cover { margin: 0 0 48px; max-width: 460px; border-radius: 10px; overflow: hidden; background: #e9e9e9; }
+  .cover img { display: block; width: 100%; height: auto; }
+
+  /* on wide screens the photo sits in the left column under the contents list, and both stay in view;
+     narrower screens keep it above the text */
+  .side .cover { margin: 24px 0 0; max-width: none; flex: 0 1 auto; min-height: 120px; display: flex; }
+  .side .cover img { flex: 1 1 auto; min-height: 0; height: auto; object-fit: cover; object-position: 50% 40%; }
+  @media (min-width: 1040px) {
+    article .cover { display: none; }
+  }
+
+  article h2 {
+    margin: 64px 0 18px; padding-top: 24px; border-top: 1px solid var(--rule);
+    font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -.025em; font-weight: 700;
+    color: var(--ink); scroll-margin-top: 90px;
+  }
+  article h3 {
+    margin: 40px 0 12px;
+    font-size: 21px; line-height: 1.3; letter-spacing: -.015em; font-weight: 650;
+    color: var(--ink); scroll-margin-top: 90px;
+  }
+  article p { margin: 0 0 20px; }
+  article ul, article ol { margin: 0 0 22px; padding-left: 22px; }
+  article li { margin: 0 0 12px; }
+  article strong { color: #1f2340; font-weight: 650; }
+
+  blockquote {
+    margin: 0 0 24px; padding: 4px 0 4px 22px;
+    border-left: 3px solid var(--ink);
+    font-size: 22px; line-height: 1.45; font-style: italic; color: var(--ink);
+  }
+
+  /* equations */
+  .eq {
+    margin: 0 0 22px; padding: 16px 20px;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+    font-size: 19px; line-height: 1.6; color: #1f2340;
+    overflow-x: auto; white-space: nowrap;
+  }
+  .eq small { display: block; font-family: var(--sans); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .eq + .eq { margin-top: -10px; }
+
+  .refs { font-size: 15px; line-height: 1.55; padding-left: 26px; }
+  .refs li { margin-bottom: 10px; overflow-wrap: anywhere; }
+
+  .end {
+    margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    font-size: 14px; color: var(--muted);
+  }
+  .end a { font-weight: 600; text-decoration: none; }
+
+
+  /* charts from the essay, full column width */
+  .fig { margin: 8px 0 32px; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; }
+  .fig img { display: block; width: 100%; height: auto; }
+
+  .side .toc { position: static; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="../../"><img src="../../images/logo-ink.png" alt="ARC Labs AI" width="465" height="441"></a>
+  <a class="back" href="../../#documentation">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Press release
+  </a>
+</header>
+
+<div class="wrap">
+
+  <aside class="side">
+  <nav class="toc" aria-label="Contents">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#escalation-ladder">The escalation ladder</a></li>
+      <li><a href="#listening">The problem with listening</a></li>
+      <li><a href="#access">The access</a></li>
+      <li><a href="#speech-first">A speech-first world</a></li>
+      <li><a href="#slp-clinic">The SLP clinic</a></li>
+      <li><a href="#every-device">From the clinic to every device</a></li>
+    </ol>
+  </nav>
+  </aside>
+
+  <article>
+    <p class="eyebrow">ARC Labs AI · Essay · December 2026</p>
+    <h1>Objective Measurement of Speech</h1>
+
+    <p>Speech is judged as a perceptual thing: a clinician listens and decides. But speech itself is a physical signal, an acoustic waveform shaped by respiration, phonation, resonance and articulation, all coordinated by the nervous system. So when speech goes wrong, it is a symptom rather than the cause. Something in the physiology has gone wrong.</p>
+    <blockquote>So why do we really need an objective analysis for it?</blockquote>
+
+    <h2 id="escalation-ladder">The escalation ladder</h2>
+    <figure class="fig">
+      <img src="../../images/press/speech/escalation-ladder.png" alt="The escalation ladder: six steps from someone noticing, to a general physician, a neurologist, blood work, CT or MRI, and specialised tests, each costing more and found in fewer places, with a speech layer running underneath all of them" width="1600" height="1060" loading="lazy">
+    </figure>
+    <p>The reason is very simple. Look at how the modalities of analysis escalate today. Every step costs more, needs a more specialised person and exists in fewer places.</p>
+    <ol>
+      <li>Someone notices, mostly family.</li>
+      <li>A general physician takes a history and does a basic neurological exam.</li>
+      <li>A neurologist conducts an assessment.</li>
+      <li>Blood work, which mostly rules out mimics like thyroid dysfunction, B12 deficiency or infections. It rarely confirms a neurodegenerative disease.</li>
+      <li>CT or MRI, essential for stroke and tumours. But in early Parkinson's a structural MRI often comes back normal, because the problem is the loss of dopamine-producing neurons, not a visible lesion.</li>
+      <li>Specialised tests like DaT-SPECT (dopamine transporter imaging), PET, lumbar puncture for CSF biomarkers, EEG/EMG and genetic testing, available only in a handful of tertiary centres.</li>
+    </ol>
+    <p>Now, where does speech fit in?</p>
+    <ul>
+      <li><strong>Before step 1.</strong> Instead of waiting for family to notice, an objective measure of speech can flag a drift from the person's own baseline, months or even years earlier, which can suggest a problem is developing.</li>
+      <li><strong>At steps 2 and 3.</strong> The physician and the neurologist get longitudinal data instead of one snapshot from a ten-minute consult: numbers they can compare from one visit to the next.</li>
+      <li><strong>Before steps 5 and 6.</strong> It can help prioritise who actually needs the expensive scans and tests, so they go to the patients who need them most.</li>
+      <li><strong>After diagnosis.</strong> It keeps tracking how the disease is progressing and whether the therapy or medication is working, between visits and from home.</li>
+    </ul>
+
+    <h2 id="listening">The problem with listening</h2>
+    <p>The third step is where speech gets analysed today, and it is not as solid as it looks. In one study, neurologists were asked to classify dysarthria from speech recordings alone. Only 35% got it right, and inter-rater agreement was low, with kappa values of 0.16 to 0.32. On that scale 0 is chance and 1 is perfect agreement, so this is only slight to fair. Experience in neurology didn't even make a significant difference. Even when listeners just rate speech features on a scale, they agree within one point only about two-thirds of the time.</p>
+    <p>To be fair, expert SLPs listening to continuous speech do much better. But think about it: the same patient can walk into two clinics and walk out with two different labels for their speech. And the type of dysarthria (flaccid, spastic, ataxic, hypokinetic and so on) is one of the clues used to localise where in the nervous system the lesion is. You can't track that over months of therapy, compare it across hospitals or train a model on it.</p>
+    <p>It is the limit of the human ear as a measuring instrument.</p>
+    <p>We need something beneath that: non-invasive, repeatable and objective. A screening layer which tells you when it's worth climbing up.</p>
+    <figure class="fig">
+      <img src="../../images/press/speech/problem-with-listening.png" alt="The problem with listening: neurologists classifying dysarthria from recordings alone were correct 35% of the time, with inter-rater kappa of 0.16 to 0.32, slight to fair; listeners rating single speech features agreed within one scale point 67% of the time" width="1600" height="880" loading="lazy">
+    </figure>
+
+    <h2 id="access">The access</h2>
+    <p>One of the biggest problems with healthcare is accessibility. Huge numbers of people develop neurodegenerative diseases, but they visit the doctor quite near the point of no return. In Parkinson's, by the time someone is diagnosed, more than half of the dopaminergic neurons in the substantia nigra pars compacta are already gone. And in India, a few thousand neurologists serve more than 1.4 billion people, mostly in cities.</p>
+    <p>Speech, meanwhile, changes early. A study that tracked recordings of public figures who later disclosed Parkinson's picked up early dysarthria patterns in the prodromal phase, years before their diagnosis. Another study, across five languages, found measurable changes in people with isolated REM sleep behaviour disorder, a group at very high risk of developing Parkinson's: imprecise consonants, inappropriate silences, harsh voice and poor speech timing. The signal is there before the clinic sees it.</p>
+    <figure class="fig">
+      <img src="../../images/press/speech/speech-changes-early.png" alt="Schematic of Parkinson's disease: dopaminergic neurons decline for years before diagnosis; during the prodromal phase speech changes are already measurable, and a speech flag from drift against baseline opens years to act" width="1600" height="850" loading="lazy">
+    </figure>
+
+    <h2 id="speech-first">A speech-first world</h2>
+    <p>We are moving towards a speech-first world, where we use speech to talk to our computers, agents and peers. Every utterance carries information about motor control, cognition and emotional state. We can add a very thin layer of analysis on top of this biomedically dense signal, which we are already producing at such a large scale.</p>
+    <p>Most people then ask, "If I get to know what is wrong in my mind through speech, what then?" We can use those findings as flags that suggest interventions in our lives. A flag is not a diagnosis. It's a nudge to see a doctor at the right time rather than too late.</p>
+    <p>Take Parkinson's as an example. Ideally, the system has been listening for months, so it knows your baseline: your usual loudness, pitch range, speech rate and how precisely you articulate. Then it picks up a slow but consistent drift. The voice gets softer, the pitch flatter, there are more pauses and the consonants are less precise. It is a drift that family wouldn't notice for years. That's the flag.</p>
+    <p>Now we take the escalation steps. You see a general physician with that data in hand, who refers you to a neurologist. Blood work rules out mimics like B12 deficiency or thyroid problems, and only if it still points that way does a DaT scan confirm it. If it isn't Parkinson's, you have caught something else early, maybe something treatable. If it is, there is still no drug proven to slow the disease, but you are now in the window where it matters most. You can start structured exercise, which is linked to slower decline in both movement and thinking. You can enrol in trials of drugs being tested to slow the disease, which want exactly these early patients. And you can plan your life with years in hand, rather than finding out near the point of no return. The same speech tracking keeps running after diagnosis, telling you and your doctor whether what you're doing is working.</p>
+    <p>What WHOOP did for physiological biomarkers like heart rate variability and sleep, tracking them passively and comparing you against your own baseline, can be done for the mind with speech.</p>
+    <p>Data privacy and security remain a challenge, but it is one that can be dealt with. Your voice is biometric. It identifies you, so it has to be treated like one.</p>
+    <figure class="fig">
+      <img src="../../images/press/speech/parkinsons-case.png" alt="A Parkinson's case, step by step: the speech layer learns a baseline and flags a drift; the escalation ladder runs from general physician to neurologist, blood work and DaT-SPECT; the outcome is either something else caught early, or Parkinson's with time for exercise, drug trials and planning, while speech tracking keeps running" width="1600" height="1522" loading="lazy">
+    </figure>
+
+    <h2 id="slp-clinic">The SLP clinic</h2>
+    <p>The whole process takes place in steps. We start by bringing objective analysis of speech to where speech is assessed most: the clinics of SLPs. They deal with pathological speech as a symptom of the mind every day.</p>
+    <p>They do have tools, but we believe those tools are too expensive, belong to a bygone age, or are very tedious to use.</p>
+    <p>ARC-1 is a speech analysis and objective measurement tool that optimises for accuracy and precision, while holding up to real room conditions, for example Indian households with fans, pressure cookers and traffic outside. Background noise and reverberation distort the acoustic measures clinicians care about, like pitch stability, jitter, shimmer and harmonics-to-noise ratio. So it has to be built for that room, not for a sound booth.</p>
+    <p>We don't want to bind doctors and patients to their geography. With a more accessible, smarter and more accurate system, you can take this analysis to places where it never existed, creating more market and more room for it.</p>
+
+    <h2 id="every-device">From the clinic to every device</h2>
+    <p>Then we use this objective perspective on speech to build intelligence that can see what's going wrong in the human mind, and flag or suggest interventions or lifestyle changes before we reach the point of no return.</p>
+    <p>Speech is a signal which, to some extent, can be measured with every device. So why not build an API? The "to some extent" matters. Phone mics have uneven frequency responses, and call codecs compress and band-limit the signal, and you can't know what was lost without a reference you trust. That is why we want to freeze ARC-1 for clinical accuracy, and find the sweet spot for speech as the universal biomarker that can tell what's happening inside the human mind.</p>
+    <figure class="fig">
+      <img src="../../images/press/speech/clinic-to-every-device.png" alt="From the clinic to every device: first the SLP clinic with ARC-1, then every device through an API calibrated against ARC-1, then the mind with passive flags against your own baseline. Freeze ARC-1 for clinical accuracy first, then scale." width="1600" height="680" loading="lazy">
+    </figure>
+    <p>We at ARC believe it is the right of every human to understand their body and mind before they see a red light.</p>
+
+    <div class="end">
+      <span>ARC Labs AI · December 2026</span>
+      <a href="../../#documentation">← Back to Press release</a>
+    </div>
+  </article>
+
+</div>
+
+
+<script>
+  // highlight the section you're reading in the contents list
+  (() => {
+    const links = [...document.querySelectorAll('.toc a')];
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.remove('on'));
+        const a = byId.get(e.target.id);
+        if (a) a.classList.add('on');
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    document.querySelectorAll('article h2[id]').forEach((h) => io.observe(h));
+  })();
+</script>
+</body>
+</html>
